@@ -180,26 +180,8 @@ function Section3Questions({ data, onChange }) {
   );
 }
 
-function UpsellScreen({ submissionId }) {
-  const [interested, setInterested] = useState(false);
-  const [interestLoading, setInterestLoading] = useState(false);
-
-  const handleInterest = async () => {
-    setInterestLoading(true);
-    try {
-      await fetch("/api/onboarding/interest", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: submissionId }),
-      });
-    } catch {
-      // swallow — network failure still shows confirmation
-    } finally {
-      setInterested(true);
-      setInterestLoading(false);
-    }
-  };
-
+function UpsellScreen() {
+  // Double Outreach is offered a couple of days after the kickoff call, not before it (Eric, 2026-12-09).
   return (
     <div className={s.upsellScreen}>
       <div className={s.upsellHero}>
@@ -216,55 +198,6 @@ function UpsellScreen({ submissionId }) {
       </div>
 
       <div className={s.upsellCardWrap}>
-        <div className={s.upsellCard}>
-          <span className={s.upsellEyebrow}>Optional add-on</span>
-          <h3 className={s.upsellTitle}>Want to double your outreach?</h3>
-          <p className={s.upsellLead}>
-            Right now your campaign runs from a single LinkedIn account.{" "}
-            <strong>Double Outreach adds a second</strong> — two profiles prospecting your market
-            side by side, so you start twice as many conversations with your ideal clients every week.
-          </p>
-          <ul className={s.upsellPoints}>
-            <li className={s.upsellPoint}>
-              <span className={s.upsellTick}>✓</span>
-              A second LinkedIn account, fully managed by your team
-            </li>
-            <li className={s.upsellPoint}>
-              <span className={s.upsellTick}>✓</span>
-              2× the daily outreach volume, same campaign
-            </li>
-            <li className={s.upsellPoint}>
-              <span className={s.upsellTick}>✓</span>
-              Same targeting and messaging — double the surface area
-            </li>
-          </ul>
-
-          <a
-            className={s.upsellCtaPrimary}
-            href="https://outbound.consulting/double-outreach/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            See how Double Outreach works →
-          </a>
-
-          {interested ? (
-            <div className={s.upsellConfirm}>
-              Done — your specialist will walk you through it on your call.
-            </div>
-          ) : (
-            <button
-              className={s.upsellCtaSecondary}
-              onClick={handleInterest}
-              disabled={interestLoading}
-            >
-              {interestLoading ? "One sec…" : "Have my specialist break it down on my call"}
-            </button>
-          )}
-
-          <p className={s.upsellOptout}>Not now? No problem — we&apos;ll see you on your kickoff call.</p>
-        </div>
-
         <p className={s.upsellFoot}>Outbound Consulting</p>
       </div>
     </div>
@@ -435,7 +368,7 @@ export default function OnboardingPage() {
         )}
 
         {step === 6 ? (
-          <UpsellScreen submissionId={submissionId} />
+          <UpsellScreen />
         ) : (
           <div className={s.formCard}>
             {showProgress && <ProgressBar step={step} />}
