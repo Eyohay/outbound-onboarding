@@ -20,7 +20,7 @@ const SECTIONS = [
     number: 3,
     title: "Your Offer",
     intro:
-      "Last section. These questions help us figure out how to position your outreach so prospects say yes faster.",
+      "Last section. These questions help us figure out how to position your LinkedIn outreach so prospects say yes faster.",
   },
 ];
 
@@ -160,7 +160,7 @@ function Section3Questions({ data, onChange }) {
   return (
     <>
       <div className={s.questionItem}>
-        <label className={s.questionLabel}>Q10 — What is the specific offer or service you want to lead with in your outreach?</label>
+        <label className={s.questionLabel}>Q10 — What is the specific offer or service you want to lead with in your LinkedIn outreach?</label>
         <span className={s.questionHint}>This is your opening line — what&apos;s the one thing you want prospects to hear first? It doesn&apos;t have to be your full service.</span>
         <textarea className={s.questionTextarea} placeholder="e.g. A free [audit / session / strategy call] that delivers [specific value]…" value={data.q10} onChange={(e) => onChange("q10", e.target.value)} />
       </div>
@@ -346,7 +346,7 @@ export default function OnboardingPage() {
                 <p className={s.videoLabelText}>
                   The form you&apos;re about to fill out uses a framework called the $100M Offer — it was developed by Alex Hormozi and it&apos;s one of the best tools we&apos;ve found for understanding what makes a business worth talking about.
                   <br /><br />
-                  Don&apos;t overthink it. Just be honest and specific. Your launch specialist is going to read every word of this before your call — the more you give them, the more prepared they&apos;ll be, and the faster we can get your campaigns performing. Eight minutes. Let&apos;s go.
+                  Don&apos;t overthink it. Just be honest and specific. Your launch specialist is going to read every word of this before your call — the more you give them, the more prepared they&apos;ll be, and the faster we can get your LinkedIn campaigns performing. Eight minutes. Let&apos;s go.
                 </p>
               </div>
               <VideoEmbed src="https://player.vimeo.com/video/1190114117?h=5d976ac606" label="$100M Offer framework explanation video" />
